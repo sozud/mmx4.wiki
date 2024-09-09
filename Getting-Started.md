@@ -31,3 +31,5 @@ Build and check
 ```
 python3 ./build.py && ninja && sha1sum --check check.us.txt 
 ```
+
+The initial goal is doing the functions required to run the intro stage. Run `python3 ./tools/funcs_todo.py` to get a list of these
