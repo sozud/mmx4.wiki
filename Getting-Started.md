@@ -32,4 +32,8 @@ Build and check
 python3 ./build.py && ninja && sha1sum --check check.us.txt 
 ```
 
-The initial goal is doing the functions required to run the intro stage. Run `python3 ./tools/funcs_todo.py` to get a list of these
+### High Priority Functions
+
+We keep a list of high-priority functions here: https://github.com/sozud/mmx4-info/blob/main/functions.md
+
+Currently these are the functions required to get through the menus and into the beginning of the intro stage.
