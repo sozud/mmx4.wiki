@@ -37,3 +37,26 @@ python3 ./build.py && ninja && sha1sum --check check.us.txt
 We keep a list of high-priority functions here: https://github.com/sozud/mmx4-info/blob/main/functions.md
 
 Currently these are the functions required to get through the menus and into the beginning of the intro stage.
+
+### Debugging Mismatches
+
+Before making your changes create the expected folder.
+```
+sh build.sh && sh expected.sh
+```
+
+Once the expected folder is present, make your change and run
+
+```
+python3 ./tools/first_diff.py
+```
+
+You'll get output similar to this allowing you to pinpoint the error:
+```
+First difference at ROM addr 0x3688, 0x80012E88 is at 0x8 bytes inside 'func_80012E80' (VRAM: 0x80012E80, VROM: 0x003680, SIZE: 0x30, build/us/src/main/323C.c.o)
+Bytes: 01000424 vs 21200000
+.word 0x01000424                         # and $zero, $t0, $zero # 00000400 <InstrIdType: CPU_SPECIAL> vs addi $zero, $t1, 0x0
+Instruction difference at ROM addr 0x3688, 0x80012E88 is at 0x8 bytes inside 'func_80012E80' (VRAM: 0x80012E80, VROM: 0x003680, SIZE: 0x30, build/us/src/main/323C.c.o)
+Bytes: 01000424 vs 21200000
+.word 0x01000424                         # and $zero, $t0, $zero # 00000400 <InstrIdType: CPU_SPECIAL> vs addi $zero, $t1, 0x0
+```
