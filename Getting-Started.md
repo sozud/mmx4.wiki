@@ -1,3 +1,9 @@
+# Discussion
+
+Come to #mega-man-x4 on the `PS1/PS2 Decompilation Discord`
+
+https://discord.gg/VwCPdfbxgm
+
 # Installation
 
 Instructions assume Ubuntu
