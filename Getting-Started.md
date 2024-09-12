@@ -1,3 +1,5 @@
+# Installation
+
 Instructions assume Ubuntu
 
 System packages 
@@ -32,13 +34,13 @@ Build and check
 python3 ./build.py && ninja && sha1sum --check check.us.txt 
 ```
 
-### High Priority Functions
+# High Priority Functions
 
 We keep a list of high-priority functions here: https://github.com/sozud/mmx4-info/blob/main/functions.md
 
 Currently these are the functions required to get through the menus and into the beginning of the intro stage.
 
-### Debugging Mismatches
+# Debugging Mismatches
 
 Before making your changes create the expected folder.
 ```
@@ -60,3 +62,11 @@ Instruction difference at ROM addr 0x3688, 0x80012E88 is at 0x8 bytes inside 'fu
 Bytes: 01000424 vs 21200000
 .word 0x01000424                         # and $zero, $t0, $zero # 00000400 <InstrIdType: CPU_SPECIAL> vs addi $zero, $t1, 0x0
 ```
+
+# Resources
+
+Editor with some addresses
+https://github.com/Kuumba123/TeheManX4_Editor/blob/938f02186b2fe04156d67ce59fbba4945bf04884/TeheManX4/Const.cs#L73
+
+Lua script with some addresses
+https://github.com/Kuumba123/TeheManX4_Editor/blob/938f02186b2fe04156d67ce59fbba4945bf04884/TeheManX4/Resources/Lua/MMX4_Tools.lua#L508
