@@ -69,6 +69,32 @@ Bytes: 01000424 vs 21200000
 .word 0x01000424                         # and $zero, $t0, $zero # 00000400 <InstrIdType: CPU_SPECIAL> vs addi $zero, $t1, 0x0
 ```
 
+# Modding
+
+I've set up a modding workflow to be able to test the game more easily. This uses psximager to inject a modified executable back into the CD image so it can be run in an emulator.
+
+Build psximager:
+
+```
+sudo apt-get install libcdio-dev libvcdinfo-dev libboost-all-dev
+cd tools/psximager
+./bootstrap
+./configure
+ make
+```
+
+Rip the CD to psximager format:
+```
+sh cd_rip.sh
+```
+
+Inject the modified binary to the CD:
+```
+sh cd_build.sh
+```
+
+You'll find `./psxi/mmx4.cue` that you can run in an emulator. A current basic mod is disabling the cinematics. Uncomment here: https://github.com/sozud/mmx4/blob/535a216b5544e0df1c0d85000d4758931693aa13/src/main/323C.c#L4
+
 # Resources
 
 Editor with some addresses
